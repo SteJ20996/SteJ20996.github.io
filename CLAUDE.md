@@ -257,7 +257,8 @@ wording.
   system: ink #16181e, paper #f3f4f6, accent #31548e; one-viewport sheet of
   hairline-ruled tiles (flex-wrap, gap 1px over a rule-colored ground); a zoom control
   (0.8x-1.6x, five steps, persisted in localStorage key `yj-zoom`) whose buttons sit in
-  the sticky contact strip's reserved left padding so they never cover text; reflow on
+  the sticky contact strip's reserved left padding so they never cover text (since site#11 in a
+  dock there, with the Background button right below them; see "Background picker"); reflow on
   zoom is 5 tiles -> 4+1 -> 3+2; glyph family ∫ (home; since site#7 the animated ∫ mark
   below), Q (Quidence), ∴ (Qidolab), ∅ (ACB),
   ≠ (MDC), ∩ (scoping review, `review.html`); Δ retired with Delta.
@@ -342,9 +343,9 @@ wording.
   Photo ground on the homepage only (site#2, 2026-10-09, at 50% tiles; site#3 took it to 25%
   after the owner asked twice for more of the photo; site#4 tried 38% on computers and 60%
   on phones, and the owner then asked for "the background transparent as before"
-  (2026-10-13), so it stays at 25% everywhere and clarity comes from the text alone):
-  `assets/yosemite-light.webp`
-  (the owner's own Yosemite Tunnel View photo, IMG_6641, 1920×1440, about 135 KB) sits in a
+  (2026-10-13), so it stays at 25% everywhere and clarity comes from the text alone): the
+  chosen background's photo (site#11, see "Background picker" below; through site#10 it was the
+  owner's own Tunnel View photo, IMG_6641, as `assets/yosemite-light.webp`, in git at b917d69) sits in a
   fixed `body::before` layer (not `background-attachment: fixed`, which iOS Safari ignores).
   The tiles are glass: paper at 25% over `backdrop-filter: blur(16px) saturate(.9)`, on
   every screen size, hairlines drawn by a 1px box-shadow because the sheet ground is
@@ -361,10 +362,11 @@ wording.
   variable 400..700 range and JetBrains Mono as 400/500/700/800. Note `.tile p` outranks
   `.tile-label`, so label weights must be set with `.tile .tile-label`; before site#4 the
   labels got 600 that way and the browser faked it from the 500 file. The paper pages keep
-  #454a54 / #737a86 / #31548e at 400), and the
+  #454a54 / #737a86 / #31548e at 400), and, through site#10, the
   image file itself: full colour, shadows lifted (gamma 0.65), blended 6% toward paper, plus an
   extra blend toward paper rising to 36% over the lower 55% of the frame so the dark forest
-  never sits behind text, then a 0.8px blur. Fallbacks: tiles go to 90% without
+  never sits behind text, then a 0.8px blur. Since site#11 the photos are unprocessed and each
+  background carries a paper veil in CSS instead (see "Background picker"). Fallbacks: tiles go to 90% without
   backdrop-filter support and to 94% under `prefers-reduced-transparency`. Rule for any change
   here: run `node tools/contrast-floor.mjs` (headless Chromium; it samples the darkest 5% of
   what sits under the glyph pixels of every text block, halo included) and keep every text
@@ -396,6 +398,44 @@ wording.
   the coloured words); worst case after site#8: the hub's small accent hint 4.80, piece labels
   6.8, gold text 5.5, the Qidolab card's highlighted words (#7d4f30) 5.7, summaries 11.0, the
   sheet as before. Gold as text must stay #6e4e0c or darker (#8a6418 measured 3.9:1).
+  Background picker (site#11, 2026-12-04; owner: "背景圖片還是試試高清一點的壯麗河山圖片 幾種背景可以選擇
+  選擇按鈕就放在放大縮小按鈕下方"): six backgrounds in two groups, each picked by the owner from
+  numbered sheets of Wikimedia Commons photos 3840px or wider. Landscapes: Yosemite, Tunnel View
+  (the default; Dllu, CC BY-SA 4.0), Haizi Mountain, Sichuan (Zhangzhugang, CC BY-SA 4.0), Robson
+  Valley, British Columbia (Jakub Fryš, CC BY-SA 4.0), Vang Vieng, Laos, the sea of clouds from
+  Mount Nam Xay (Basile Morin, CC BY-SA 4.0), Mount Shasta over Lake Siskiyou (Radomianin, CC BY-SA
+  4.0). Space: the Southern Pinwheel Galaxy, M83 (NASA, ESA and the Hubble Heritage Team, public
+  domain). Turned down along the way: Li River, Zhangjiajie, Kirkjufell, the national-park sheets
+  (Grand Teton, Zion and more), other telescope images, and space scenes rendered in code (the
+  owner preferred others' work: "還是參考一些別人的優秀作品吧"). Never use fan art or studio or
+  artist concept art without permission. Files in `assets/bg/`: `<id>-desk.webp` 2880px wide (q74),
+  `<id>-phone.webp` a 9:16 crop at 1080×1920 (q64; phones see it behind blurred glass),
+  `<id>-thumb.webp` 320×200 for the panel; Wikimedia serves thumbnails only at its standard
+  widths (3840 is the largest) and refuses originals to scripts. CC BY-SA asks for a credit and
+  share-alike: the panel shows each photo's credit with links and says the resized and cropped
+  copies carry the same licence. The choice is kept in localStorage `yj-bg`; `?bg=<id>` shows one
+  background for a visit without saving it (the checks use it; ids are letters and digits). A
+  script in the head always sets `html[data-bg]`, so every background, the default included, is a
+  set of CSS variables in the photo-ground block of `index.html`: its file, its framing, and a
+  paper veil over the photo that rises toward the bottom on the sheet and stays light in the orbit,
+  where the pieces carry the paper. Unprocessed photos are darker than the old pre-lightened file,
+  so in the orbit the centre wash is .5 and the disc under the name .66 to .5 (Yosemite .7 to
+  .58). The space background is darker again: there the sheet tiles hold 50% paper, the orbit
+  pieces 80% to 68%, the disc .82 to .64, and the dashed rings turn light. The button: on
+  computers a "Background" pill at the orbit's bottom left (it steps aside while a piece is open,
+  and the ring fit treats it as an obstacle); on iPads and narrow windows it sits right below the
+  − + zoom buttons, both in a dock at the contact strip's left (so the strip grew from one line to
+  two: 60px, or 52px on laptop-height screens; on short screens, 820px or less, a smaller dock and
+  slightly tighter padding keep an iPad in landscape on one screen as before); on phones an icon
+  button on the strip's second line, before the copyright. One panel serves all three, opened
+  above its button (and above the zoom buttons): thumbnails with names and places, then the
+  credit line; Esc, ✕ or a click outside closes it. Contrast after site#11, all six backgrounds
+  (`node tools/contrast-floor.mjs index.html 4.5 all`): every text colour 4.5:1 or better; the
+  worst are the small accent links ("Read more", paper tags) on the iPad sheet, 4.63 (Vang Vieng)
+  to 4.71 (Haizi Mountain), and the orbit's hint under the name, 4.68 (Robson Valley); M83 5.16
+  (an end-to-end test also chose every background on a computer, an iPad and a phone, reloaded,
+  and found the choice kept and the zoom buttons working). Run that, and
+  `node tools/orbit-check.mjs`, after any change to a background, a veil or the glass.
   Type scale (site#3, 2026-10-09, owner's ask: a little larger on computers, unchanged on
   phones): the homepage root font is `--base-fs`, 16px on phones, 17px on desktop
   (min-width 861px) and 14.5px in the compact tier (desktop, 820px or less tall; it was
@@ -460,7 +500,9 @@ The canonical reference is `<line>#<n>`, counted separately per project line:
   (desktop only; PR #37, merged 2026-10-30); `site#9` = regular-weight body text in the orbit,
   bold kept for titles and key words (desktop only; PR #38, merged 2026-10-30); `site#10` = the
   role line becomes "Math Teacher · Doctoral Student · Learning Content Creator" in both layouts,
-  and the address (Walnut, CA) leaves the homepage (2026-10-30)
+  and the address (Walnut, CA) leaves the homepage (PR #39, merged 2026-10-30); `site#11` = the
+  background picker: six HD backgrounds (five landscapes and the M83 galaxy) with a Background
+  button below the zoom buttons, in both layouts (2026-12-04)
 - `qidolab#n` — Qidolab built inside this repo (2026-10-11/12); closed here at `qidolab#8`,
   which moved it out (§1a)
 - `llm#n` — the local-llm terminal line (`local-llm.html`)

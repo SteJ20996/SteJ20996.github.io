@@ -30,12 +30,46 @@
   :root { --base-fs: 16px; }
   @media (min-width: 861px) { :root { --base-fs: 17px; } }
   html { font-size: var(--base-fs); }
-  /* Photo ground: Yosemite Tunnel View (the owner's photo). The file itself has its dark lower
-     third lifted so no text ever sits on a dark patch. A fixed layer instead of
-     background-attachment: fixed, which iOS Safari ignores. */
+  /* Photo ground: a choice of scenes since site#11, Yosemite first. A fixed layer instead of
+     background-attachment: fixed, which iOS Safari ignores. Each scene sets its file, its framing and a paper
+     veil that thickens toward the bottom, where most text sits; phones and iPads in portrait get a tall crop of
+     the same photo. In the orbit the glass pieces carry the paper, so the photo shows nearly clear there.
+     The script in the head always sets data-bg; :root holds the first scene for a visit without scripts. */
+  :root { --bg-img: url(assets/bg/yosemite-desk.webp); --bg-pos: 50% 40%; --veil-a: 0.18; --veil-b: 0.42; }
+  html[data-bg="yosemite"] { --bg-img: url(assets/bg/yosemite-desk.webp); --bg-pos: 50% 40%; --veil-a: 0.18; --veil-b: 0.42; }
+  html[data-bg="haizishan"] { --bg-img: url(assets/bg/haizishan-desk.webp); --bg-pos: 45% 40%; --veil-a: 0.14; --veil-b: 0.4; }
+  html[data-bg="robson"] { --bg-img: url(assets/bg/robson-desk.webp); --bg-pos: 47% 35%; --veil-a: 0.08; --veil-b: 0.36; }
+  html[data-bg="namxay"] { --bg-img: url(assets/bg/namxay-desk.webp); --bg-pos: 50% 45%; --veil-a: 0.18; --veil-b: 0.42; }
+  html[data-bg="shasta"] { --bg-img: url(assets/bg/shasta-desk.webp); --bg-pos: 60% 40%; --veil-a: 0.16; --veil-b: 0.42; }
+  html[data-bg="m83"] { --bg-img: url(assets/bg/m83-desk.webp); --bg-pos: 47% 49%; --veil-a: 0; --veil-b: 0; }
+  @media (max-width: 860px) {
+    html[data-bg="yosemite"] { --bg-img: url(assets/bg/yosemite-phone.webp); }
+    html[data-bg="haizishan"] { --bg-img: url(assets/bg/haizishan-phone.webp); }
+    html[data-bg="robson"] { --bg-img: url(assets/bg/robson-phone.webp); }
+    html[data-bg="namxay"] { --bg-img: url(assets/bg/namxay-phone.webp); }
+    html[data-bg="shasta"] { --bg-img: url(assets/bg/shasta-phone.webp); }
+    html[data-bg="m83"] { --bg-img: url(assets/bg/m83-phone.webp); }
+    html[data-bg] { --bg-pos: center; }
+  }
+  html.ob-on[data-bg] { --veil-a: 0; --veil-b: .12; }
+  /* full-colour photos, so in the orbit the centre wash and the glass disc under the name carry a little more
+     paper than they did over the old pre-lightened file (site#7 to site#10: .42, and .58 to .34) */
+  html[data-bg] .ob::before { background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(243,244,246,.5), rgba(243,244,246,0) 72%); }
+  html[data-bg] .ob-disc { background: radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.66), rgba(243,244,246,.5) 72%); }
+  html[data-bg="yosemite"] .ob-disc { background: radial-gradient(ellipse at 50% 38%, rgba(255,255,255,0.7), rgba(243,244,246,0.58) 72%); }
+  /* the space scenes are dark, so the glass carries more paper there: frosted light cards over deep space.
+     The open panel and the dial keep their own looks; the dashed rings turn light. */
+  html[data-bg="m83"] .tile:not(.foot) { background: rgba(243,244,246,0.5); }
+  html[data-bg="m83"] .ob-card:not(.is-mini):not(.is-open) { background: linear-gradient(158deg, rgba(255,255,255,0.8), rgba(243,244,246,0.68) 52%, rgba(232,236,244,0.72)); }
+  html[data-bg="m83"] .ob-disc { background: radial-gradient(ellipse at 50% 38%, rgba(255,255,255,0.82), rgba(243,244,246,0.64) 72%); }
+  html[data-bg="m83"] .ob::before { background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(243,244,246,.2), rgba(243,244,246,0) 72%); }
+  html[data-bg="m83"] .ob-track { border-color: rgba(226,232,244,.32); }
+  html[data-bg="m83"] .ob-ring, html[data-bg="m83"] .ob-ghost { border-color: rgba(226,232,244,.55); }
+  html[data-bg="m83"] .ob-card.is-mini { box-shadow: 0 0 0 3px rgba(255,255,255,.92), 0 10px 22px -8px rgba(0,0,0,.7); }
   body::before {
     content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: var(--cream) url(assets/yosemite-light.webp) center / cover no-repeat;
+    background: linear-gradient(rgba(243,244,246,var(--veil-a)) 0%, rgba(243,244,246,var(--veil-a)) 40%, rgba(243,244,246,var(--veil-b)) 100%),
+                var(--cream) var(--bg-img) var(--bg-pos) / cover no-repeat;
   }
   body {
     font-family: 'Instrument Sans', sans-serif;
@@ -227,11 +261,17 @@
   .foot a:hover { color: var(--accent); }
   .foot .copy { color: var(--muted); }
 
-  /* ===== Zoom control ===== */
-  .zoomer {
-    position: fixed; left: 26px; bottom: 9px; z-index: 50;
-    display: flex; gap: 6px;
-  }
+  /* ===== Zoom control, and the background button below it (site#11) =====
+     Both sit in a small dock at the contact strip's left; the strip keeps room for it. */
+  .dock { position: absolute; left: 8px; top: 50%; translate: 0 -50%; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .zoomer { display: flex; gap: 6px; }
+  .dock .zoomer button { height: 24px; }
+  .foot { min-height: 60px; padding-left: 140px; }
+  .bg-btn { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
+    background: rgba(243,244,246,.88); border: 1px solid var(--rule); border-radius: 6px; text-shadow: none; transition: color .2s, border-color .2s; }
+  .bg-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+  .bg-btn:hover, .bg-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
   .zoomer button {
     width: 30px; height: 28px;
     font-family: 'JetBrains Mono', monospace;
@@ -273,13 +313,36 @@
     .paper .sub { margin-bottom: .25rem; }
   }
 
+  /* Short screens again (site#11): the contact strip holds two rows of buttons now, so it and the tiles give back
+     the height it took and the sheet still fits one screen on an iPad in landscape. */
+  @media (min-width: 861px) and (max-height: 1000px) {
+    .dock { gap: 3px; }
+    .dock .zoomer button, .dock .bg-btn { height: 22px; }
+    .foot { min-height: 52px; }
+  }
+  @media (min-width: 861px) and (max-height: 820px) {
+    body { padding: 11px; }
+    .sheet { min-height: calc(100dvh - 22px); }
+    .tile:not(.foot) { padding: .6rem 1.1rem; }
+    .mast { padding: .5rem 1.6rem; }
+    .tile-label { margin-bottom: .4rem; }
+  }
+
   /* ===== Mobile ===== */
   @media (max-width: 860px) {
     body { padding: 12px; }
     .zoomer { display: none; }
+    /* phones: no zoom buttons, so the background button joins the strip's second line, before the copyright */
+    .dock { position: static; translate: none; order: 2; }
+    .foot-links { order: 1; flex-basis: 100%; justify-content: center; }
+    .foot .copy { order: 3; }
+    .foot { min-height: 0; }
+    .foot { row-gap: .45rem; }
+    .bg-btn { height: 26px; padding: 0 7px; }
+    .bg-btn span { display: none; }
     .sheet { min-height: 0; }
     .mast { padding: 1.3rem 1.3rem; }
-    .foot { justify-content: center; text-align: center; padding-left: 1.3rem; }
+    .foot { justify-content: center; align-items: center; text-align: center; padding-left: 1.3rem; }
     /* Same stacked masthead as the container rule above, for browsers without container queries. */
     .mast > div:first-child, .vision { flex: 1 1 100%; }
     .vision { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: .9rem; }
@@ -542,12 +605,52 @@
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(40,74,128,.14), 0 10px 24px -16px rgba(22,24,30,.4); }
   .ob-contact a { color: var(--ink); text-decoration: none; } .ob-contact a:hover { color: var(--acc); }
 
+  /* the background button in the orbit: bottom left, mirroring the contact strip; it steps aside while a piece is open */
+  .ob .ob-bgbtn { position: absolute; left: 1.2rem; bottom: 1.1rem; z-index: 8; height: auto; gap: .45rem; padding: .5rem 1.05rem .5rem .9rem;
+    border: 0; border-radius: 99px; font-size: .6rem; letter-spacing: .06em; background: rgba(243,244,246,.86);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(40,74,128,.14), 0 10px 24px -16px rgba(22,24,30,.4);
+    transition: opacity .25s, color .2s; }
+  .ob .ob-bgbtn svg { width: 1rem; height: 1rem; }
+  .ob .ob-bgbtn:hover, .ob .ob-bgbtn[aria-expanded="true"] { box-shadow: 0 0 0 1px var(--acc), 0 10px 24px -16px rgba(40,74,128,.5); }
+  .ob.has-open .ob-bgbtn { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; }
+
   @media (prefers-reduced-motion: reduce) {
     .ob, .ob.quick { --dur: 1ms; }
     .ob *, .ob *::before, .ob *::after { animation: none !important; }
     .ob-card::after { display: none; }
   }
+
+  /* ===== Background panel (site#11): one panel for both layouts, placed by the script beside its button ===== */
+  .bgpanel { position: fixed; z-index: 90; width: min(24rem, calc(100vw - 24px)); padding: .75rem .8rem .7rem; border-radius: 16px;
+    font-family: 'Instrument Sans', sans-serif; color: var(--ink); background: rgba(248,249,251,.97);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(40,74,128,.16), 0 28px 60px -24px rgba(22,24,30,.55); }
+  .bgpanel[hidden] { display: none; }
+  .bgpanel-head { display: flex; align-items: center; justify-content: space-between; margin: 0 .1rem .55rem; font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .bgpanel-x { border: 0; background: none; cursor: pointer; font: inherit; color: var(--muted); padding: .2rem .35rem; border-radius: 6px; }
+  .bgpanel-x:hover { color: var(--accent); }
+  .bgpanel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem .5rem; }
+  .bgpanel-group { grid-column: 1 / -1; margin: .15rem .1rem -.2rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;
+    font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .bgopt { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; min-width: 0; }
+  .bgopt img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 9px;
+    box-shadow: 0 0 0 1px rgba(40,74,128,.2); transition: box-shadow .2s, translate .2s; }
+  .bgopt:hover img { translate: 0 -2px; box-shadow: 0 0 0 1px var(--accent), 0 8px 16px -10px rgba(22,24,30,.5); }
+  .bgopt[aria-pressed="true"] img { box-shadow: 0 0 0 2.5px #284a80, 0 8px 16px -10px rgba(40,74,128,.6); }
+  .bgopt:focus-visible { outline: none; } .bgopt:focus-visible img { box-shadow: 0 0 0 3px rgba(40,74,128,.55); }
+  .bgopt b { display: block; margin-top: .3rem; font-size: .74rem; font-weight: 700; line-height: 1.2; }
+  .bgopt small { display: block; font-size: .64rem; color: var(--muted); line-height: 1.25; }
+  .bgpanel-credit { margin: .65rem .1rem 0; font-size: .64rem; line-height: 1.45; color: var(--muted); }
+  .bgpanel-credit a { color: var(--accent); }
 </style>
+<script>
+  /* Background scene (site#11): ?bg= for one visit (handy for sharing and checks), else the visitor's saved choice, else the first scene. */
+  (function () {
+    var ok = { yosemite: 1, haizishan: 1, robson: 1, namxay: 1, shasta: 1, m83: 1 }, b = null;
+    try { b = (location.search.match(/[?&]bg=([a-z0-9]+)/) || [])[1] || localStorage.getItem('yj-bg'); } catch (e) {}
+    document.documentElement.setAttribute('data-bg', ok[b] ? b : 'yosemite');
+  })();
+</script>
 </head>
 <body>
 
@@ -866,6 +969,7 @@
     <a href="https://www.linkedin.com/in/yizhen-j-4ba85825b/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a href="https://github.com/SteJ20996" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
+  <button class="bg-btn ob-bgbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bgpanel" aria-label="Background: choose a scene"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 20 8.6 8.6l4.2 6.3 3-4.1 6.7 9.2z"/><circle cx="17.2" cy="5.6" r="2.3"/></svg><span>Background</span></button>
 </div>
 
 <main class="sheet">
@@ -976,6 +1080,13 @@
 
   <!-- Contact strip -->
   <footer class="tile foot">
+    <div class="dock">
+      <div class="zoomer" aria-label="Zoom">
+        <button id="zout" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="zin" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+      <button class="bg-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bgpanel" aria-label="Background: choose a scene"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 20 8.6 8.6l4.2 6.3 3-4.1 6.7 9.2z"/><circle cx="17.2" cy="5.6" r="2.3"/></svg><span>Background</span></button>
+    </div>
     <div class="foot-links">
       <a href="mailto:stephenjia3852@gmail.com">stephenjia3852@gmail.com</a>
       <a href="https://www.linkedin.com/in/yizhen-j-4ba85825b/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -986,10 +1097,20 @@
 
 </main>
 
-<!-- Zoom control -->
-<div class="zoomer" aria-label="Zoom">
-  <button id="zout" aria-label="Zoom out" title="Zoom out">−</button>
-  <button id="zin" aria-label="Zoom in" title="Zoom in">+</button>
+<!-- Background panel (site#11): opened from the contact strip's dock or the orbit's corner button -->
+<div class="bgpanel" id="bgpanel" role="dialog" aria-label="Choose a background" hidden>
+  <div class="bgpanel-head"><span>Background</span><button type="button" class="bgpanel-x" aria-label="Close">✕</button></div>
+  <div class="bgpanel-grid">
+    <div class="bgpanel-group" role="presentation">Landscapes</div>
+    <button type="button" class="bgopt" data-bg="yosemite" aria-pressed="false"><img src="assets/bg/yosemite-thumb.webp" alt="" loading="lazy"><b>Yosemite</b><small>Tunnel View, California</small></button>
+    <button type="button" class="bgopt" data-bg="haizishan" aria-pressed="false"><img src="assets/bg/haizishan-thumb.webp" alt="" loading="lazy"><b>Haizi Mountain</b><small>Sichuan, China</small></button>
+    <button type="button" class="bgopt" data-bg="robson" aria-pressed="false"><img src="assets/bg/robson-thumb.webp" alt="" loading="lazy"><b>Robson Valley</b><small>British Columbia, Canada</small></button>
+    <button type="button" class="bgopt" data-bg="namxay" aria-pressed="false"><img src="assets/bg/namxay-thumb.webp" alt="" loading="lazy"><b>Vang Vieng</b><small>Laos</small></button>
+    <button type="button" class="bgopt" data-bg="shasta" aria-pressed="false"><img src="assets/bg/shasta-thumb.webp" alt="" loading="lazy"><b>Mount Shasta</b><small>California</small></button>
+    <div class="bgpanel-group" role="presentation">Space</div>
+    <button type="button" class="bgopt" data-bg="m83" aria-pressed="false"><img src="assets/bg/m83-thumb.webp" alt="" loading="lazy"><b>Southern Pinwheel</b><small>Galaxy M83, Hubble</small></button>
+  </div>
+  <p class="bgpanel-credit" id="bgcredit"></p>
 </div>
 
 <script>
@@ -1004,6 +1125,42 @@
     document.getElementById('zin').addEventListener('click', function () { z = Math.min(MAX, +(z + STEP).toFixed(2)); apply(); });
     document.getElementById('zout').addEventListener('click', function () { z = Math.max(MIN, +(z - STEP).toFixed(2)); apply(); });
     apply();
+  })();
+</script>
+<script>
+  /* Background picker (site#11): choose a scene; the choice is kept in this browser. */
+  (function () {
+    var root = document.documentElement, panel = document.getElementById('bgpanel'), credit = document.getElementById('bgcredit');
+    var opts = [].slice.call(panel.querySelectorAll('.bgopt')), btns = [].slice.call(document.querySelectorAll('.bg-btn')), opener = null;
+    var CREDIT = {"yosemite": "Yosemite, Tunnel View, California. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Tunnel_view_at_Yosemite_dllu.jpg\" target=\"_blank\" rel=\"noopener\">Dllu</a> via Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>, resized and cropped; this version is also CC BY-SA 4.0.", "haizishan": "Haizi Mountain, Sichuan, China. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Batang_Haizishan_2014.09.16_17-17-04.jpg\" target=\"_blank\" rel=\"noopener\">Zhangzhugang</a> via Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>, resized and cropped; this version is also CC BY-SA 4.0.", "robson": "Robson Valley, British Columbia, Canada. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Mountain_view_in_Robson_valley.jpg\" target=\"_blank\" rel=\"noopener\">Jakub Fryš</a> via Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>, resized and cropped; this version is also CC BY-SA 4.0.", "namxay": "Vang Vieng, Laos. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Karst_peaks_with_sea_of_clouds_at_sunrise,_South_view_from_the_top_of_Mount_Nam_Xay,_Vang_Vieng,_Laos.jpg\" target=\"_blank\" rel=\"noopener\">Basile Morin</a> via Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>, resized and cropped; this version is also CC BY-SA 4.0.", "shasta": "Mount Shasta, California. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Mount_Shasta,_Lake_Siskiyou,_SW_view.jpg\" target=\"_blank\" rel=\"noopener\">Radomianin</a> via Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>, resized and cropped; this version is also CC BY-SA 4.0.", "m83": "Southern Pinwheel, Galaxy M83, Hubble. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Messier83_-_Heic1403a.jpg\" target=\"_blank\" rel=\"noopener\">NASA, ESA and the Hubble Heritage Team</a> via Wikimedia Commons, public domain."};
+    function current() { return root.getAttribute('data-bg') || 'yosemite'; }
+    function show(id) { opts.forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.bg === id); }); credit.innerHTML = CREDIT[id] || ''; }
+    function choose(id) {
+      root.setAttribute('data-bg', id);
+      try { localStorage.setItem('yj-bg', id); } catch (e) {}
+      show(id);
+    }
+    function place() {
+      // above the opener, and above the zoom buttons too when it sits in the contact strip's dock
+      var r = opener.getBoundingClientRect(), d = (opener.closest('.dock') || opener).getBoundingClientRect(), pw = panel.offsetWidth, ph = panel.offsetHeight;
+      var top = d.top - ph - 10; if (top < 12) top = Math.min(r.bottom + 10, innerHeight - ph - 12);
+      panel.style.left = Math.max(12, Math.min(r.left, innerWidth - pw - 12)) + 'px'; panel.style.top = Math.max(12, top) + 'px';
+    }
+    function open(b) {
+      opener = b; show(current()); panel.hidden = false; place(); b.setAttribute('aria-expanded', 'true');
+      (panel.querySelector('.bgopt[aria-pressed="true"]') || opts[0]).focus({ preventScroll: true });
+    }
+    function close(back) {
+      if (panel.hidden) return; panel.hidden = true;
+      if (opener) { opener.setAttribute('aria-expanded', 'false'); if (back) opener.focus({ preventScroll: true }); }
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var again = !panel.hidden && opener === b; close(); if (!again) open(b); }); });
+    opts.forEach(function (o) { o.addEventListener('click', function () { choose(o.dataset.bg); }); });
+    panel.querySelector('.bgpanel-x').addEventListener('click', function () { close(true); });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); close(true); } }, true);
+    addEventListener('resize', function () { close(); });
+    show(current());
   })();
 </script>
 <script>
@@ -1027,7 +1184,7 @@
     var IDS = cards.map(function (c) { return c.dataset.id; });
     var SLOT = cards.map(function (c) { return +c.dataset.slot; });
     var hub = document.getElementById('obHub'), hubTop = hub.querySelector('.ob-hub-top');
-    var disc = ob.querySelector('.ob-disc'), track = ob.querySelector('.ob-track'), ghost = ob.querySelector('.ob-ghost'), ring = ob.querySelector('.ob-ring'), contact = ob.querySelector('.ob-contact');
+    var disc = ob.querySelector('.ob-disc'), track = ob.querySelector('.ob-track'), ghost = ob.querySelector('.ob-ghost'), ring = ob.querySelector('.ob-ring'), contact = ob.querySelector('.ob-contact'), bgb = ob.querySelector('.ob-bgbtn');
     var CW = 15.5, DC = 13.5, BG = 2.1, HUB_S = .38, on = false, cur = -1, G = null;   // DC: the corner dial's width, BG: its badges
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1063,8 +1220,9 @@
       var availW = W - dc - 3 * m, pw = Math.min(availW, 71 * r);
       var ct = { x: W - 1.2 * r - contact.offsetWidth, y: 1.1 * r, w: contact.offsetWidth, h: contact.offsetHeight };
       var pTop = ct.y + ct.h + .6 * r;   // the wide panel stays clear of the contact strip
+      var bb = { x: 1.2 * r, y: H - 1.1 * r - bgb.offsetHeight, w: bgb.offsetWidth, h: bgb.offsetHeight };   // the background button, bottom left
       return { fs: fs, r: r, m: m, W: W, H: H, cx: cx, cy: cy, rx: rx, ry: ry, cw: cw, hs: hs, ring: ring, hw: hw, hh: hh, ht: ht, parts: parts, drx: drx, dry: dry,
-               mcx: mcx, mcy: mcy, cr: cr, bg: bg, dc: dc, mini: mini, hubMini: hubMini, contact: ct,
+               mcx: mcx, mcy: mcy, cr: cr, bg: bg, dc: dc, mini: mini, hubMini: hubMini, contact: ct, bgbtn: bb,
                panel: { x: m + (availW - pw) / 2, w: pw, top: pTop, maxH: H - m - pTop, minH: Math.min(H - m - pTop, Math.max(28 * r, .85 * H)) }, availW: availW };
     }
     function fits(g) {
@@ -1072,7 +1230,7 @@
       if (g.availW < 34 * g.r) why.push('panel width'); if (g.ry <= 0) why.push('ring height');
       g.ring.forEach(function (a, i) {
         if (a.x < g.m / 3 || a.y < g.m / 3 || a.x + a.w > g.W - g.m / 3 || a.y + a.h > g.H - g.m / 3) why.push('ring off screen ' + IDS[i]);
-        if (hubP.some(function (p) { return hit(a, p, gap); })) why.push('ring/hub ' + IDS[i]); if (hit(a, g.contact, gap)) why.push('ring/contact ' + IDS[i]);
+        if (hubP.some(function (p) { return hit(a, p, gap); })) why.push('ring/hub ' + IDS[i]); if (hit(a, g.contact, gap)) why.push('ring/contact ' + IDS[i]); if (hit(a, g.bgbtn, gap)) why.push('ring/background button ' + IDS[i]);
         g.ring.forEach(function (b, j) { if (j > i && hit(a, b, gap)) why.push('ring ' + IDS[i] + '/' + IDS[j]); });
       });
       g.mini.forEach(function (a, i) {

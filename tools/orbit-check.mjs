@@ -25,6 +25,13 @@ const probe = page => page.evaluate(() => {
   const hub = open < 0 ? [box(document.querySelector('.ob-hub .mark')), ...['.ob-name', '.ob-over', '.ob-tag', '.ob-hint'].map(q => tight(document.querySelector(q)))]
                        : [box(document.querySelector('.ob-name')), box(document.querySelector('.ob-hub .mark'))];
   rs.forEach((r, i) => { if (i !== open && hub.some(h => hit(r, h))) out.push(`${ids[i]} touches the hub`); if (hit(r, contact)) out.push(`${ids[i]} touches the contact strip`); });
+  // the background button (site#11), bottom left; it steps aside while a piece is open
+  const bgb = document.querySelector('.ob-bgbtn');
+  if (bgb && bgb.checkVisibility({ checkOpacity: true, visibilityProperty: true })) { const bb = box(bgb);
+    rs.forEach((r, i) => { if (hit(r, bb)) out.push(`${ids[i]} touches the background button`); });
+    if (hub.some(h => hit(bb, h))) out.push('the background button touches the hub');
+    if (bb.x < 0 || bb.y + bb.h > innerHeight) out.push('the background button is off screen'); }
+  else if (open < 0) out.push('the background button is missing in the overview');
   if (document.documentElement.scrollWidth > innerWidth) out.push('page scrolls sideways');
   return { out, fs: getComputedStyle(document.documentElement).fontSize };
 });

@@ -65,8 +65,8 @@ the small link. Keep that tile's "interim" wording in step with review.json.
 **Live site:** https://stephenjia.com/ (custom domain since site#1, 2026-10-08; the old
 https://stej20996.github.io/ forwards there; paper pages `acb.html`, `mdc.html`,
 `review.html`; `platform.html` is a short Quidence page). **Quidence:** https://www.quidence.com/
-(the owner's learning site, separate repo SteJ20996/AA01; live by the owner's account on
-2026-10-12). **Qidolab:** https://qidolab.com/ (the owner's puzzle site, separate public repo
+(the owner's learning site, separate repo SteJ20996/Quidence, formerly AA01; live by the
+owner's account on 2026-10-12). **Qidolab:** https://qidolab.com/ (the owner's puzzle site, separate public repo
 SteJ20996/Qidolab, Cloudflare Workers; live by the owner's account on 2026-10-12).
 **Repo:** SteJ20996/SteJ20996.github.io (GitHub Pages, publishes from `main`; the custom
 domain is set by the `CNAME` file at the repo root, DNS lives on Cloudflare: four A records
@@ -80,44 +80,54 @@ file). The repo also hosts an unrelated line, `local-llm.html`, a single-file lo
 benchmarking terminal that talks to Ollama from the browser; it shares only the design
 system. Quidence (§1) and Qidolab (§1a), the owner's two sites, live in their own repos
 and are only linked from here. GambitAura (§1b), the owner's game series, lives in its own
-repo SteJ20996/GambitAura and is not linked from the portfolio. Do not fold these together
-when reasoning about any of them.
+repo SteJ20996/GambitAura and is not linked from the portfolio; nor are the owner's other
+recent projects (§6, "Other owner projects"). Do not fold these together when reasoning
+about any of them.
 
 ---
 
 ## 1. Quidence (the product line; replaced Delta on the site 2026-10-08, delta#19)
 
-**What it is.** A learning site for school and further mathematics, statistics, and
-introductory physics: Pre-Algebra, Algebra I, Geometry, Algebra II; Pre-calculus,
-Calculus, Statistics, Linear Algebra, Number Theory (added 2026-10-10: ten proof projects,
-no check problems); Physics 1 and Physics 2 Foundations. Most courses have short lessons,
-"Test your understanding" check problems with several parts, and two California-inspired
-field projects (52 check problems, 20 field projects). English and Spanish (2026-10-09).
+**What it is.** A learning site for mathematics, science and algorithms: 20 courses in five
+groups (School Mathematics: Pre-Algebra, Algebra I, Geometry, Algebra II, Basic Logic,
+Coordinate Geometry; Further Mathematics: Pre-calculus, Calculus, Statistics, Probability,
+Quantitative Reasoning, Linear Algebra, Number Theory, Discrete Mathematics, Game Theory;
+Science: Integrated Science 6–10, Physics 1 and Physics 2 Foundations; Computer Science:
+Algorithms; Contest Preparation: Contest Problem Solving), plus four cross-disciplinary
+projects. Most courses have short lessons, "Test your understanding" check problems with
+several parts, and two California-inspired field projects; Probability, Number Theory and
+Discrete Mathematics have proof projects instead. Since 2026-12-24 it also offers the owner's
+free PDF handouts and practice exams (`handouts/calculus/`, `handouts/statistics/`,
+`handouts/linear-algebra/`: 30 handouts and 10 exams with answers, 47 PDFs, copied from the
+public repo SteJ20996/College-Math-Handouts; the pages carry the AP® trademark notice).
+English only since 2026-11-10 (the Spanish version, added 2026-10-09, was retired).
 Quidence checks the fixed parts of an answer and saves calculations, drawings and
 explanations for review; it does not verify every written step. Records stay in the
 learner's browser; accounts and cloud sync are paused for public testing. Its homepage
-footer links to Qidolab. (From the AA01 README, CURRENT_STATUS and homepage at main
-c886343, read 2026-10-12.)
+links to Qidolab. (From the Quidence repo's CURRENT_STATUS at main 730594a and the live
+homepage, both read 2026-12-25; the 2026-10-12 version of this paragraph is in git.)
 
-**Source of truth.** Repo `SteJ20996/AA01` (attach with add_repo; clone lands at
-/home/user/aa01): `README.md`, `CURRENT_STATUS.md` (状态入口), `BRAND_MIGRATION.md`
-(display brand Quidence; internal storage keys keep `cluevera_*`; registered domains
-quidence.com / .app / .org, `.com` canonical), `LOCAL_ONLY_REVIEW.md`,
-`PRIVACY_AND_RETENTION_DRAFT.md`. Its CI runs checks only; `npm run build:static` makes
-the `static-release/` bundle for hosting.
+**Source of truth.** Public repo `SteJ20996/Quidence` (renamed from AA01; a read-only clone
+lands at /home/user/stej20996/quidence): `CURRENT_STATUS.md` (the change log, newest first;
+`README.md` carries the same log in Chinese), `BRAND_MIGRATION.md` (display brand Quidence;
+internal storage keys keep `cluevera_*`; registered domains quidence.com / .app / .org,
+`.com` canonical), `LOCAL_ONLY_REVIEW.md`, `PRIVACY_AND_RETENTION_DRAFT.md`. Merges to its
+`main` deploy automatically (Cloudflare, `wrangler.jsonc`).
 
 **Hosting.** Canonical address `https://www.quidence.com/` (owner's instruction,
-2026-10-08). The owner reported it live on 2026-10-12. Cloud sessions here cannot open it
-(the environment's network policy denies the host); read the facts from the AA01 repo.
+2026-10-08). The owner reported it live on 2026-10-12. Sessions before 2026-12-25 could not
+open it (network policy); on 2026-12-25 one could. When the live site and the repo differ,
+the live site wins.
 
 **What the portfolio does with it, and nothing more.** The homepage's "What I'm building"
 piece (since site#7; §5) and the short `platform.html` page describe Quidence in a few plain sentences and link
-to www.quidence.com. **Never embed, copy, mirror or build the AA01 app into this repo**
+to www.quidence.com. **Never embed, copy, mirror or build the Quidence app (formerly AA01)
+into this repo**
 (owner, 2026-10-08: "目前链接里不要把这个zip里的内容全部放进去，目前先放
 www.quidence.com这个链接"). Brand colors for the card (Quidence's palette since
 2026-10-12, "mist violet × deep teal"): deep teal #153f44 ground (its header and
 theme-color), mint #68e1af accent (its logo accent on dark), primary #15565b, mint surface
-#ddf1e8, mist violet page #f3f1f7, coral #b94f3d; contrast pairs in AA01
+#ddf1e8, mist violet page #f3f1f7, coral #b94f3d; contrast pairs in the Quidence repo's
 `review/mist-teal-color-contrast-20261012.json`. Until 2026-10-12 the card used navy
 #142236 with teal #71ddc5 / #62c4af. Site-copy rules (§5) apply to every word written
 about Quidence here: plain language, no em dashes, nothing that reads as a study,
@@ -136,7 +146,11 @@ further." Footer "qidolab / LITTLE DISCOVERIES". A bridge panel links to Quidenc
 **Source of truth.** Public repo `SteJ20996/Qidolab` (read-only clone at
 /home/user/stej20996/qidolab; `README.md`, `DEPLOYMENT.zh-CN.md`, `branch-content.mjs`,
 `welcome.mjs`, `theme.css`), served by Cloudflare Workers from `main`. Facts above from
-main a882be9, read 2026-10-12. Cloud sessions here cannot open qidolab.com (network policy).
+main a882be9, read 2026-10-12, and still true at main 4bd2fd5 (2026-12-04), which adds a second
+collection, Just One More (eight number games at `/2/` and `/next/`), Qidoball · Echo Court at
+`/qidoball/`, and optional accounts for ages 14 and up that stay off until their Cloudflare
+setup is done. The portfolio describes only the 18 puzzles. On 2026-12-25 a session here could
+open qidolab.com (earlier ones could not).
 
 **History in this repo.** Qidolab was first built inside this repo as `qidolab/` through
 PRs titled `[qidolab#1]`–`[qidolab#7]` (2026-10-11 to 10-12, playtest, palettes, launch
@@ -153,7 +167,10 @@ sage #dfe5d8 and apricot #eddfd5 light, warm charcoal #37423c, sage #ccd8c7, apr
 
 **What it is.** 罡曜 GambitAura, a series of small two-player strategy games with open
 information, no dice and no timer (first called "NeoChess"; renamed after the owner bought gambitaura.com on
-2026-10-28, DNS not set up). Game 01 is 借路 Jielu: 5×5 board, two pieces per side, a turn is a
+2026-10-28). Live at www.gambitaura.com (found answering on 2026-12-25; gambitaura.com
+redirects there): six original games (借路, 轉環, 光路, 日影, 傾盤, 潮汐), each opening solved by
+computer before it goes live, and four classics (Hex, Reversi, Gomoku, Nim), in Chinese and
+English (its README at main 228cdc6). Game 01 is 借路 Jielu: 5×5 board, two pieces per side, a turn is a
 one-square step or moving an empty floor tile next to one of your pieces into a water square
 next to the same piece; first piece onto its own flag wins.
 
@@ -318,7 +335,8 @@ wording.
   see their own thinking, not just their answers.", and two cards in each site's colours: cream
   Qidolab "The playful start: 18 small puzzles with no timer, where a wrong move is just a new
   try." and deep-teal Quidence "The next step: courses where you test what you understand and
-  keep your work to look back on. In English and Spanish."), then the papers band, then 01 to 04.
+  keep your work to look back on." (site#12 removed "In English and Spanish.")), then the papers
+  band, then 01 to 04.
   The vision sits beside the name when the masthead is wider than 66rem (container query) and
   stacks below it otherwise.
   The role line over the name, in both layouts (site#10, 2026-10-30, owner: "增加一個類似於學習內容
@@ -502,7 +520,10 @@ The canonical reference is `<line>#<n>`, counted separately per project line:
   role line becomes "Math Teacher · Doctoral Student · Learning Content Creator" in both layouts,
   and the address (Walnut, CA) leaves the homepage (PR #39, merged 2026-10-30); `site#11` = the
   background picker: six HD backgrounds (five landscapes and the M83 galaxy) with a Background
-  button below the zoom buttons, in both layouts (2026-12-04)
+  button below the zoom buttons, in both layouts (PR #40, merged 2026-12-04); `site#12` = Quidence
+  facts brought up to date: English only (its Spanish version went on 2026-11-10), the orbit
+  panel's course line "Courses from Pre-Algebra to college math, plus science, algorithms and
+  contest problem solving.", and `platform.html`'s twenty courses in five groups (2026-12-25)
 - `qidolab#n` — Qidolab built inside this repo (2026-10-11/12); closed here at `qidolab#8`,
   which moved it out (§1a)
 - `llm#n` — the local-llm terminal line (`local-llm.html`)
@@ -517,8 +538,31 @@ GitHub's. A new project line starts its own counter at 1.
 
 ## 6. Open threads (update as they resolve)
 
-- GambitAura (§1b): open decisions are tracked in the GambitAura repo's CLAUDE.md (Chinese
-  name, v0.5 opening, gambitaura.com hosting). Nothing for this repo except the pointer above.
+- GambitAura (§1b): live at www.gambitaura.com; its open decisions are tracked in its own
+  repo's CLAUDE.md. Whether the portfolio links to it is the owner's call (recommended on
+  2026-12-25 as a link-out; see the next item).
+
+- Other owner projects (read-only scan of the repos pushed since 2026-10, done 2026-12-25 at the
+  owner's request: "扫描他们 并决定哪些可以写进我的主页/resume"). Recommendations, waiting on
+  the owner's choice and on the homepage structure redesign (demo options A to D sent
+  2026-12-04; new items go in with it, site#13 or later):
+  homepage and resume: the free handouts (SteJ20996/College-Math-Handouts, live on Quidence,
+  §1) and GambitAura (§1b);
+  a short games item on the homepage plus a resume entry: SteJoy / 長風, the owner's game
+  studio at stejoy.com (the 寫意 Xieyi series: 墨畫蒼生 InkWild, coming to Steam, and 力透紙背
+  Through the Page, both with free web demos; the site has five languages; repos
+  SteJ20996/SteJoy, Qidofun_Xieyi_MoHuaCangSheng, Qidofun_Xieyi_LiTouZhiBei);
+  resume only: RoadTrip Butler (roadtripbutler.com, a free road-trip planner;
+  SteJ20996/RoadTripButler);
+  not yet: 觀星者之屋 The Stargazer's House (SteJ20996/Escape_Room, no public address), 燈下無明
+  (Xieyi game 4, v0.1, not public), and the Wealth Builder & Insurances company site and client
+  portal (SteJ20996/Wealth-Builder-Insurances-WBI, WBI-WebDevelop/WBI_Login): client work for a
+  real firm, never on the homepage, on a resume only with the client's consent and never with
+  the portal's address. Skipped: Qidofun_Xieyi_RenJianChenShi (empty), MoHuaCangSheng_test (a
+  test copy), AMS562_ScientificProgrammingInCpp (2022 coursework). The session's draft copy
+  follows §5; its resume drafts name the owner's role and list AI-assisted development, since
+  the repos were built with AI coding help. As with Quidence and Qidolab, none of these is ever
+  copied into this repo; the portfolio would only link out.
 
 - Field-period rules from the 99-guideline doc (recorded now, execute at IRB package
   stage): recruitment page as a standalone /study.html with experience-near language
@@ -549,9 +593,10 @@ GitHub's. A new project line starts its own counter at 1.
   subsample), which §5.1 lists as a substantive amendment needing an OSF update.
 - Quidence and Qidolab hosting: the owner reported both live on 2026-10-12. The portfolio
   links to both (the homepage's "What I'm building" piece and vision block, `platform.html`,
-  README). This session could not open
-  either address (environment network policy), so the cards' wording comes from each repo's
-  main branch; if a live site drifts from its repo, the card should follow the live site.
+  README). Sessions before 2026-12-25 could not open either address (environment network
+  policy), so the cards' wording came from each repo's main branch; on 2026-12-25 both opened,
+  and site#12 checked the Quidence copy against the live homepage. If a live site drifts from
+  its repo, the card follows the live site.
   This repo never hosts or copies Quidence or Qidolab content (owner, 2026-10-08; §1a).
 - stephenjia.com: domain bought on Cloudflare (2026-10-08); zone active (DNS setup
   "Full"). site#1 (PR #21, opened 2026-10-09) adds the `CNAME` file and switches

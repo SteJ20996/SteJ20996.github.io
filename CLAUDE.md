@@ -80,9 +80,10 @@ file). The repo also hosts an unrelated line, `local-llm.html`, a single-file lo
 benchmarking terminal that talks to Ollama from the browser; it shares only the design
 system. Quidence (§1) and Qidolab (§1a), the owner's two sites, live in their own repos
 and are only linked from here. GambitAura (§1b), the owner's game series, lives in its own
-repo SteJ20996/GambitAura and is not linked from the portfolio; nor are the owner's other
-recent projects (§6, "Other owner projects"). Do not fold these together when reasoning
-about any of them.
+repo SteJ20996/GambitAura and is not linked from the portfolio (the owner left it off the homepage
+on 2026-12-25). Since site#13 the homepage also links to two more of the owner's projects, SteJoy
+and RoadTrip Butler, and to the free handouts on Quidence (§6, "Other owner projects"). Do not fold
+these together when reasoning about any of them.
 
 ---
 
@@ -119,9 +120,9 @@ internal storage keys keep `cluevera_*`; registered domains quidence.com / .app 
 open it (network policy); on 2026-12-25 one could. When the live site and the repo differ,
 the live site wins.
 
-**What the portfolio does with it, and nothing more.** The homepage's "What I'm building"
-piece (since site#7; §5) and the short `platform.html` page describe Quidence in a few plain sentences and link
-to www.quidence.com. **Never embed, copy, mirror or build the Quidence app (formerly AA01)
+**What the portfolio does with it, and nothing more.** The homepage's section 01, What I'm
+building (§5; since site#13 also a card for the free handouts, linking to Quidence's three handout pages),
+and the short `platform.html` page describe Quidence in a few plain sentences and link to www.quidence.com. **Never embed, copy, mirror or build the Quidence app (formerly AA01)
 into this repo**
 (owner, 2026-10-08: "目前链接里不要把这个zip里的内容全部放进去，目前先放
 www.quidence.com这个链接"). Brand colors for the card (Quidence's palette since
@@ -269,153 +270,102 @@ wording.
 
 ## 5. Working agreements
 
-- Two design systems since 2026-08-24 (owner's choice, delta#9). Portfolio pages
-  (`index.html`, `acb.html`, `mdc.html`) use the graphite-indigo "broadsheet bento"
-  system: ink #16181e, paper #f3f4f6, accent #31548e; one-viewport sheet of
-  hairline-ruled tiles (flex-wrap, gap 1px over a rule-colored ground); a zoom control
-  (0.8x-1.6x, five steps, persisted in localStorage key `yj-zoom`) whose buttons sit in
-  the sticky contact strip's reserved left padding so they never cover text (since site#11 in a
-  dock there, with the Background button right below them; see "Background picker"); reflow on
-  zoom is 5 tiles -> 4+1 -> 3+2; glyph family ∫ (home; since site#7 the animated ∫ mark
-  below), Q (Quidence), ∴ (Qidolab), ∅ (ACB),
-  ≠ (MDC), ∩ (scoping review, `review.html`); Δ retired with Delta.
-  Homepage since site#7 (2026-10-30; owner: "做一個大膽的，直接把我的名字資訊加上積分符號放在
-  最中間，然後周圍一圈都是我的經歷和我的作品", then, of the result, "this is good enough"): two
-  layouts in one file, and the content appears in both, so **a copy change must be made twice**
-  (the orbit's piece or panel, and the sheet's tile). Since site#8 the orbit's panels also carry
-  more than the sheet (desktop only, owner's ask); that extra lives only in the panels.
-  Computers (a mouse, 1101px+ wide and 640px+ tall; the script sets `html.ob-on` from that
-  one media query) get the orbit, `div.ob`: the ∫ mark, name, line and tagline in the middle,
-  and eight glass pieces on an elliptical ring. Each piece has a glyph badge, a mono label, a
-  serif title and one plain sentence of summary, about the same length for all eight (owner:
-  "每個板塊裡面文字佔比差不太多"; 118 to 128 characters of title plus summary). Clockwise from the
-  top: What I'm building (∴ + Q), the three papers down the right (∅ ≠ ∩), 04 Education at the
-  bottom, then 03, 02, 01 up the left. Tab and panel order is building, 01 to 04, then the papers.
-  Clicking a piece detaches it from the ring: its frame grows into a large panel on the left
-  (owner asked twice for it larger, +20% then +15%: about 1006×612 at 1280×720, at most 71rem
-  wide). Panel content since site#8 (owner: "顯示文字太少，可以多一些篇幅去描述我的這個產品或者經歷，
-  重點字可以用其他顏色標注…別用大紅色，可以使用藍色，紫色，金色"): the homepage copy verbatim,
-  with key words coloured (blue #284a80, violet #5a3d9a, a gold highlighter stroke
-  rgba(226,176,52,.45) under dark text, gold text #6e4e0c for years and labels, and each site's
-  own colour for its name), plus: for What I'm building, a framing paragraph and four points per
-  site taken from §1 and §1a; for About, a strip of four facts (Teaching, Studying, Building,
-  Writing: "Two preprints and a scoping review"; a "Based in" fact was dropped in site#10 with
-  the address); for Teaching and Education, a
-  short paragraph beside a gold timeline; for Research, the two questions beside the three
-  papers; for the papers, the paper pages' own paragraphs, verbatim (ACB's three ways and "What
-  decides whether it happens", MDC's three conditions and "Why the usual explanations miss it",
-  each one's "sibling construct", the review's Venn text and three fact chips), with Read more,
-  the preprint link and its status in the panel's footer. New sentences drafted then, for the
-  owner to rewrite at will: "I build two small websites around that one idea, and each links to
-  the other.", "In every room I look for the same thing…", "Two questions run through my work at
-  Westcliff University.", "The research on this page is part of it." No new dissertation wording
-  was added (§3). Panels must fit without scrolling: a short one grows its own type up to 1.3×
-  (CSS `zoom` on hero and body, set by the script) to fill the frame; one that still overflows
-  fades at its bottom edge. The other seven
-  and the hub fly to a round dial at the bottom right (owner: "保持圓狀"; 13.5rem: glyph badges on
-  a circle around a small mark and name, a dashed circle on the empty slot, and one label above
-  the dial naming whatever badge the pointer or keyboard is on, because a dial that small has no
-  room for captions). Clicking a badge switches pieces, the hub or "Overview ✕" or Esc returns,
-  ← → step, `#acb`-style hash links open a piece, focus moves to the panel heading and back,
-  reduced motion stops all movement. The script fits the type size to the window (12 to 28px on
-  `--obfs`, which overrides the zoom buttons; they are hidden there; 21px until site#8) and
-  positions everything in px. The centre (site#8, owner: "中間區域的字可以大一點，佔橢圓的60-70%面積")
-  is scaled by the script until its mark and text lines fill about 60 to 68% of the glass disc,
-  stopping before any line leaves the disc or touches a piece (59 to 63% from 1280×720 to
-  2560×1440; name about 52px on a 2000px-wide screen). Speed (site#8, owner: switching felt
-  "卡頓"): moves take 580ms (820ms before), one open piece to another 420ms, panel text rises in
-  sooner, and nothing that changes size runs a live blur: the open panel and the flying pieces
-  drop `backdrop-filter`, and the disc travels by `transform` while the overview track and the
-  dial's ring stay put and cross-fade. Pieces move by the `translate` property so the hover `scale` grows them in place (with
-  `transform` the scale would also scale their offset and they would jump away from the
-  pointer). Check any change with `node tools/orbit-check.mjs` (every piece open at seven
-  computer sizes; the sheet on touch sizes) and the contrast floor below.
-  Phones, iPads and narrow windows get the sheet: the masthead has the mark (7.2rem) beside the
-  name, then the vision block ("→ · What I'm building", the lead sentence "I want students to
-  see their own thinking, not just their answers.", and two cards in each site's colours: cream
-  Qidolab "The playful start: 18 small puzzles with no timer, where a wrong move is just a new
-  try." and deep-teal Quidence "The next step: courses where you test what you understand and
-  keep your work to look back on." (site#12 removed "In English and Spanish.")), then the papers
-  band, then 01 to 04.
-  The vision sits beside the name when the masthead is wider than 66rem (container query) and
-  stacks below it otherwise.
-  The role line over the name, in both layouts (site#10, 2026-10-30, owner: "增加一個類似於學習內容
-  創作者的身份，把我的地址Walnut, CA删去"): "Math Teacher · Doctoral Student · Learning Content
-  Creator". No location appears anywhere on the homepage. Each role is a `span.role` kept whole
-  (`white-space: nowrap`) so the line breaks only between roles; in the sheet the third role may
-  break once, before "Content Creator" (a 393px phone shows four lines), and phones 340px or
-  narrower break freely, because a whole role there would push the name column past the card. In
-  the orbit the line never wraps and may run wider than the hub's box (negative side margins);
-  the hub fit measures the text itself, so it still clears the pieces.
+- Two design systems since 2026-08-24 (owner's choice, delta#9). The paper pages (`acb.html`,
+  `mdc.html`, `review.html`, `platform.html`) use the graphite-indigo "broadsheet bento" system: ink
+  #16181e, paper #f3f4f6, accent #31548e; one-viewport sheet of hairline-ruled tiles (flex-wrap, gap
+  1px over a rule-colored ground); a zoom control (0.8x-1.6x, five steps, persisted in localStorage key
+  `yj-zoom`) whose buttons sit in the sticky contact strip's reserved left padding so they never cover
+  text; reflow on zoom is 5 tiles -> 4+1 -> 3+2. Any tier there that re-pads `.tile` must use
+  `.tile:not(.foot)` (the contact strip is a tile too, and its left padding keeps the zoom buttons off
+  the first link); they keep a 16px root. Glyph family: ∫ (home; the animated ∫ mark below), Q
+  (Quidence), ∴ (Qidolab), ∑ (the free handouts), 風 (SteJoy), ⇝ (RoadTrip Butler), ∅ (ACB), ≠ (MDC), ∩
+  (scoping review, `review.html`); Δ retired with Delta. `platform.html` is a short Quidence page in
+  the portfolio chassis (kept so old links land somewhere); `local-llm.html` keeps the original
+  warm-paper terracotta system. Fonts are shared across all systems (DM Serif Display, one weight;
+  Instrument Sans as the variable 400..700 range; JetBrains Mono 400/500/700/800); the
+  section-numbering pattern continues.
+  Homepage since site#13 (2026-12-25): "Story", option A of the four lively structure demos sent on
+  2026-12-04 (after the owner asked for them livelier: "更生動一些 不然又退回以前的畫風了"), chosen over
+  B sidebar, C bento and D tabs. One scrolling page for every screen size, so a copy change is made
+  once. From the top: a floating glass menu (Home, What I'm building, Research, About, Teaching,
+  Education, Contact) whose blue pill slides to the section on screen (the Teaching and Education row
+  lights Teaching unless Education was just clicked, and the end of the page lights Contact); a hero
+  with the name in a glass ellipse (a rounded card on phones) inside two big dashed rings with running
+  dots, holding the ∫ mark, the role line, the name, the tagline and two buttons; then glass panels for
+  01 What I'm building, 02 Research, 03 About, and 04 Teaching beside 05 Education (stacked on phones);
+  then a glass Contact strip. Big outlined section numbers sit beside the panels on screens 1400px
+  and wider.
+  Copy: the orbit panels' fuller text with its coloured key words (site#8: blue #284a80, violet
+  #5a3d9a, a gold highlighter stroke rgba(226,176,52,.45), gold #6e4e0c for years and labels, each
+  site's own colour for its name), verbatim, with three changes: the research hops read "See the
+  research ↑", the About fact reads "Building: Learning sites, handouts and games", and the framing
+  paragraph ends "Quidence also has my free handouts." Section 01: the lead "I want students to see
+  their own thinking, not just their answers.", that paragraph, three learning cards in each site's
+  colours (Qidolab cream; Quidence deep teal; the free handouts in Quidence's light mint #f3fbf7 to
+  #dcefe6 with deep teal text and links to its three handout pages), then "Also making": "Two projects
+  outside the classroom: games made of Chinese characters, and a planner for long drives.", with
+  SteJoy (rice paper #f8f3e8 to #ebe4d4, ink #1c1a17, cinnabar #b4392a and #8f2c20, from stejoy.com)
+  and RoadTrip Butler (road-sign blue #22519f to #173f8a with a white inner edge and gold #ffd98a,
+  from roadtripbutler.com). The owner chose these three new items on 2026-12-25 and left GambitAura off.
+  Their copy was drafted in the session (handouts: 30 handouts and 10 practice exams; SteJoy: InkWild
+  coming to Steam, Through the Page, free demos, five languages; RoadTrip Butler: 1,068 stops and 8,185
+  places, sources shown, free, seven languages); it avoids "AP" for the handouts and the city
+  safety-zone feature for RoadTrip Butler. Section 02: the two questions, then the three paper cards
+  (tag, title, subtitle, summary, status, Key ideas, Read more, EdArXiv or OSF). "Key ideas" opens a
+  native modal `<dialog>` with that paper's old panel text: opaque, no blur; Esc, Close or a click
+  outside closes it; the title takes focus and the button gets it back; the sister-paper button swaps
+  panels. Old links `#acb`, `#mdc` and `#review` open those panels, and `#building` and the other
+  section ids still land.
+  Motion: the photo drifts slowly (46s) and shifts a little with the scroll and the pointer (computers
+  only; phones keep it still); panels and cards arrive with a spring as they scroll in (`.rv`, gated by
+  a `js` class the head script sets, so without scripts everything shows); cards lean toward the pointer
+  and catch a soft light (`.tilt`, computers only); the menu drops in. Reduced motion stops all of it,
+  the SVG dots included, and shows everything at once.
+  The dock: the zoom buttons and, right below them, the Background button (the owner's placement for
+  site#11), fixed at the bottom left on computers and iPads in landscape. Zoom multiplies `--base-fs`
+  (16px on phones, 17px from 861px wide; the old compact and laptop tiers went with the one-screen
+  sheet). On phones and iPads in portrait (860px or less) there are no zoom buttons and a round
+  Background button sits at the top left, beside the menu.
+  Glass: the orbit pieces' recipe the owner approved on 2026-10-30, a 78% to 62% to 68% paper gradient
+  over `blur(16px) saturate(1.15)`, a light thread along the top (not on the ellipse) and a 1px paper
+  edge on each letter (`text-shadow: 0 0 1px`, paper at 95%); About carries a little more paper; over
+  M83 the glass carries 88% to 78%. Fallbacks: 93% without backdrop-filter, 95% under
+  `prefers-reduced-transparency`. Text weight: body text regular on computers (site#9, the owner's
+  ask) and bold, 700, on phones, tablets and windows 1100px or narrower (the owner's site#4 ask for
+  phones); titles, labels, key words, years and site names stay bold everywhere. Gold as text stays
+  #6e4e0c or darker (#8a6418 measured 3.9:1).
+  Checks for any homepage change: `node tools/home-check.mjs` (seven computer and five touch sizes: no
+  sideways scroll; the name card fits the first screen and clears the menu and the dock; every menu
+  link lands and lights; no text runs out of its card; the Key ideas panels and the Background panel
+  open on screen, with focus handled; zoom to 1.6x still fits; reduced motion holds still) and `node
+  tools/contrast-floor.mjs index.html 4.5 all` (it walks down the page a screen at a time and opens
+  each panel, at 1440×900, 1280×720, an iPad both ways and a phone, for all six scenes; every text
+  colour must be 4.5:1 or better against the worst 5% of the ground under its letters: the darkest 5%
+  under dark text, the lightest 5% under light text). After site#13 all six scenes pass. The worst is
+  the mint Q in the Quidence card's title, 4.56:1 on every scene (the card is opaque); then the Roman
+  numerals in the paper panels, 4.87; on the glass, the gold years, from 5.03 (Mount Shasta) to 5.23,
+  and 5.80 over M83.
+  History (the specifics are in git at 8bae8fc, the last version before site#13): from site#7 to
+  site#12 computers got an orbit (owner: "做一個大膽的，直接把我的名字資訊加上積分符號放在最中間，然後
+  周圍一圈都是我的經歷和我的作品"): eight glass pieces on an elliptical ring around the ∫ mark, a piece
+  opening into a large panel while the rest gathered in a round dial, checked by `tools/orbit-check.mjs`
+  (removed in site#13). Phones and iPads got the sheet: glass tiles at 25% paper with bold text, a 1px
+  paper edge and a sticky contact strip. On that sheet the owner asked for more of the photo, then for
+  clearer, bolder words ("文字颜色比较淡比较糊", "still very unclear, i want the words much more bold",
+  site#2 to site#4): do not bring back a wide glow, and do not go back to lighter text on phones
+  without the owner asking. Before site#7 (in git at 58c7fbf) the homepage was the broadsheet sheet
+  with a vision block in the masthead.
+  The role line over the name (site#10, 2026-10-30, owner: "增加一個類似於學習內容創作者的身份，把我的
+  地址Walnut, CA删去"): "Math Teacher · Doctoral Student · Learning Content Creator". No location
+  appears anywhere on the homepage. Each role is a `span.role` kept whole (`white-space: nowrap`) so the
+  line breaks only between roles, except that the third may break once, before "Content Creator"; phones
+  340px or narrower break freely. On computers it fits on one line in the name card.
   The ∫ mark (site#7): a fixed Times-style ∫ outline (taken from Liberation Serif, SIL OFL) with
   two dashed elliptical rings turning opposite ways (40s and 60s a turn) and a dot running each
   ring (SMIL `animateMotion`), all slowed by `--k: .6`; the owner's pick among the demos was
-  "慢版C++特大" (ring variant C++, viewBox 400). Colour #284a80.
-  Before site#7 (in git at 58c7fbf): the main band's fifth slot was `div.sites`, two opaque
-  brand cards (site#3); the masthead held the vision block with two pill buttons (site#5) and,
-  until site#6, a decorative ∫ circle, which on the photo lost its rings and was removed.
-  The rest of the portfolio stays graphite-indigo. With three paper tiles,
-  laptop-height screens (861px+ wide, 1000px or less tall since site#3; 940px before) hide
-  the About tile's closing aside (`.about p.dim`) so the sheet still fits one screen where a
-  computer-sized window gets it; the 820px compact mode is otherwise unchanged.
-  Photo ground on the homepage only (site#2, 2026-10-09, at 50% tiles; site#3 took it to 25%
-  after the owner asked twice for more of the photo; site#4 tried 38% on computers and 60%
-  on phones, and the owner then asked for "the background transparent as before"
-  (2026-10-13), so it stays at 25% everywhere and clarity comes from the text alone): the
-  chosen background's photo (site#11, see "Background picker" below; through site#10 it was the
-  owner's own Tunnel View photo, IMG_6641, as `assets/yosemite-light.webp`, in git at b917d69) sits in a
-  fixed `body::before` layer (not `background-attachment: fixed`, which iOS Safari ignores).
-  The tiles are glass: paper at 25% over `backdrop-filter: blur(16px) saturate(.9)`, on
-  every screen size, hairlines drawn by a 1px box-shadow because the sheet ground is
-  transparent; the contact strip is at 96% (was 86%; bold text scrolling under the sticky
-  strip showed through on phones), and any tile rule must exclude it with `:not(.foot)`; the
-  Quidence tile stays opaque. Three things keep the text readable on so little paper: a
-  1px paper-coloured edge on every letter inside the paper tiles and the contact strip
-  (`text-shadow: 0 0 1px`, paper at 95%; watermark glyphs excluded), dark bold homepage
-  text (`--body` #20242b, `--muted` #30353f, `--accent` #284a80; tile paragraphs, small
-  lines, paper subtitles, research notes and the masthead line at 700, Instrument Sans's
-  heaviest, plus a 0.2px `-webkit-text-stroke`; job and research titles 700 + 0.3px stroke;
-  the DM Serif headings, which have one weight, + 0.45px stroke; mono labels, years, links,
-  paper tags and the contact strip in JetBrains Mono's real 800. Instrument Sans loads as the
-  variable 400..700 range and JetBrains Mono as 400/500/700/800. Note `.tile p` outranks
-  `.tile-label`, so label weights must be set with `.tile .tile-label`; before site#4 the
-  labels got 600 that way and the browser faked it from the 500 file. The paper pages keep
-  #454a54 / #737a86 / #31548e at 400), and, through site#10, the
-  image file itself: full colour, shadows lifted (gamma 0.65), blended 6% toward paper, plus an
-  extra blend toward paper rising to 36% over the lower 55% of the frame so the dark forest
-  never sits behind text, then a 0.8px blur. Since site#11 the photos are unprocessed and each
-  background carries a paper veil in CSS instead (see "Background picker"). Fallbacks: tiles go to 90% without
-  backdrop-filter support and to 94% under `prefers-reduced-transparency`. Rule for any change
-  here: run `node tools/contrast-floor.mjs` (headless Chromium; it samples the darkest 5% of
-  what sits under the glyph pixels of every text block, halo included) and keep every text
-  colour at 4.5:1 or better; after site#4 (worst case, 1280×720, 25% glass) body 9.2, small
-  grey 6.9, links and tags 5.2, headings 8.1. site#3 first shipped a 3px glow with lighter text
-  (#3a3f49 / #4b5260) at 25%: the owner found it faint and blurry ("文字颜色比较淡比较糊",
-  then "请再降低一点背景的透明度並且把文字變得更清晰一點", 2026-10-12), so site#4 cut the
-  glow to 1px, darkened the text, dropped
-  `-webkit-font-smoothing: antialiased` from the homepage (on macOS it thins the strokes;
-  the paper pages keep it), and, after "文字請再加粗一些" and then "still very unclear, i
-  want the words much more bold" (2026-10-13), set the text bold as above. (The bolder text
-  needed room at 1440×900; site#4 shrank the masthead circle for that, and site#6 removed the
-  circle altogether.) Do not bring
-  back a wide glow, do not make the glass less see-through, and do not go back to lighter
-  weights without the owner asking. The owner did ask, for computers only (site#9,
-  2026-10-30: "電腦版介面上除了標題和著重強調的詞句之外，正文部分可以不用粗體"): in the orbit,
-  body text (piece summaries, the hub's tagline, panel paragraphs, list and card text, fact
-  chips) is regular 400 with no stroke; titles, mono labels, buttons, years, list-item
-  headings, the coloured key words and site names stay bold. The sheet keeps its bold text.
-  The site#2
-  recipe (50% tiles, no halo, gamma 0.55 / 25% wash) is in git at 00fe32a.
-  The 25% rule is for the sheet's tiles. The orbit's pieces (site#7) float on the photo with no
-  sheet behind them and carry summaries, so they hold more paper: a 70% to 50% gradient over
-  `blur(16px) saturate(1.15)`, the open panel 93% to 86% (no blur since site#8), the hub on a
-  58% to 34% glass disc, the same dark text and 1px edge (its body text regular since site#9,
-  see above). The owner approved that look on
-  2026-10-30. Since site#7 the contrast tool checks both layouts (orbit overview, open pieces,
-  the sheet at iPad and phone sizes; since site#8 also About, Teaching and the review open, and
-  the coloured words); worst case after site#8: the hub's small accent hint 4.80, piece labels
-  6.8, gold text 5.5, the Qidolab card's highlighted words (#7d4f30) 5.7, summaries 11.0, the
-  sheet as before. Gold as text must stay #6e4e0c or darker (#8a6418 measured 3.9:1).
+  "慢版C++特大" (ring variant C++, viewBox 400). Colour #284a80. In the hero it is 9rem (6.2rem on
+  phones), and the same two rings
+  run big behind the name card (`.bigorbit`: white dashes, dots at 18s and 26s a turn, tilting slowly).
   Background picker (site#11, 2026-12-04; owner: "背景圖片還是試試高清一點的壯麗河山圖片 幾種背景可以選擇
   選擇按鈕就放在放大縮小按鈕下方"): six backgrounds in two groups, each picked by the owner from
   numbered sheets of Wikimedia Commons photos 3840px or wider. Landscapes: Yosemite, Tunnel View
@@ -434,39 +384,16 @@ wording.
   copies carry the same licence. The choice is kept in localStorage `yj-bg`; `?bg=<id>` shows one
   background for a visit without saving it (the checks use it; ids are letters and digits). A
   script in the head always sets `html[data-bg]`, so every background, the default included, is a
-  set of CSS variables in the photo-ground block of `index.html`: its file, its framing, and a
-  paper veil over the photo that rises toward the bottom on the sheet and stays light in the orbit,
-  where the pieces carry the paper. Unprocessed photos are darker than the old pre-lightened file,
-  so in the orbit the centre wash is .5 and the disc under the name .66 to .5 (Yosemite .7 to
-  .58). The space background is darker again: there the sheet tiles hold 50% paper, the orbit
-  pieces 80% to 68%, the disc .82 to .64, and the dashed rings turn light. The button: on
-  computers a "Background" pill at the orbit's bottom left (it steps aside while a piece is open,
-  and the ring fit treats it as an obstacle); on iPads and narrow windows it sits right below the
-  − + zoom buttons, both in a dock at the contact strip's left (so the strip grew from one line to
-  two: 60px, or 52px on laptop-height screens; on short screens, 820px or less, a smaller dock and
-  slightly tighter padding keep an iPad in landscape on one screen as before); on phones an icon
-  button on the strip's second line, before the copyright. One panel serves all three, opened
-  above its button (and above the zoom buttons): thumbnails with names and places, then the
-  credit line; Esc, ✕ or a click outside closes it. Contrast after site#11, all six backgrounds
-  (`node tools/contrast-floor.mjs index.html 4.5 all`): every text colour 4.5:1 or better; the
-  worst are the small accent links ("Read more", paper tags) on the iPad sheet, 4.63 (Vang Vieng)
-  to 4.71 (Haizi Mountain), and the orbit's hint under the name, 4.68 (Robson Valley); M83 5.16
-  (an end-to-end test also chose every background on a computer, an iPad and a phone, reloaded,
-  and found the choice kept and the zoom buttons working). Run that, and
-  `node tools/orbit-check.mjs`, after any change to a background, a veil or the glass.
-  Type scale (site#3, 2026-10-09, owner's ask: a little larger on computers, unchanged on
-  phones): the homepage root font is `--base-fs`, 16px on phones, 17px on desktop
-  (min-width 861px) and 14.5px in the compact tier (desktop, 820px or less tall; it was
-  13.5px). The zoom control multiplies `--base-fs` (`calc(var(--base-fs) * z)`), so every
-  tier keeps its own steps (on the sheet; the orbit sizes its own type, see above). The laptop tier (861px+ wide, 1000px or less tall) tightens tile
-  and masthead padding so the larger type still fits one screen at 1440×900, 1536×864 and
-  the 1470×956 / 1512×982 MacBook sizes. Any tier that re-pads `.tile` must use
-  `.tile:not(.foot)`: the contact strip is a tile too, and its 6.2rem left padding is what keeps
-  the zoom buttons off the email (the compact tier had this bug until site#3);
-  the paper pages keep their 16px root.
-  `platform.html` is a short Quidence page in the portfolio chassis (kept so old links
-  land somewhere); `local-llm.html` keeps the original warm-paper terracotta system.
-  Fonts are shared across all systems; the section-numbering pattern continues.
+  set of CSS variables in the photo-ground block of `index.html`: its file and its framing. Since
+  site#13 one
+  light veil (.04 to .26 paper, down the screen) lies over every landscape and none over M83, and the glass
+  carries the paper (see "Glass" above); over M83 it carries more. The button sits right below the − +
+  zoom buttons, as the owner asked, in the dock described above (bottom
+  left; on phones a round button at the top left). One panel serves both, opened
+  above its button and the zoom buttons (below it on phones): thumbnails with names and places, then the
+  credit line; Esc, ✕ or a click outside closes it. Contrast after site#11 (the orbit and sheet, all
+  six backgrounds) had a worst of 4.63; after site#13 see
+  "Checks" above. Run both checks after any change to a background, a veil or the glass.
 - Owner copy rules (2026-08-24): no em dashes anywhere in site copy (en-dash ranges like
   K–8 are tolerated); no phone number publicly listed on the site.
 - Research-wording rules (2026-08-24, owner's 99-guideline revision doc, delta#13).
@@ -523,7 +450,12 @@ The canonical reference is `<line>#<n>`, counted separately per project line:
   button below the zoom buttons, in both layouts (PR #40, merged 2026-12-04); `site#12` = Quidence
   facts brought up to date: English only (its Spanish version went on 2026-11-10), the orbit
   panel's course line "Courses from Pre-Algebra to college math, plus science, algorithms and
-  contest problem solving.", and `platform.html`'s twenty courses in five groups (2026-12-25)
+  contest problem solving.", and `platform.html`'s twenty courses in five groups (PR #41, merged
+  2026-12-25); `site#13` = the homepage as one scrolling page, "Story" (option A of the lively
+  structure demos): a floating menu, the name in a glass ellipse inside the ∫ mark's big rings, glass
+  panels that arrive with a spring, "Key ideas" panels for the papers, the zoom and Background dock,
+  and three new cards (the free handouts, SteJoy, RoadTrip Butler); `tools/home-check.mjs` replaces
+  `tools/orbit-check.mjs` and the contrast tool walks the whole page (2026-12-25)
 - `qidolab#n` — Qidolab built inside this repo (2026-10-11/12); closed here at `qidolab#8`,
   which moved it out (§1a)
 - `llm#n` — the local-llm terminal line (`local-llm.html`)
@@ -539,21 +471,20 @@ GitHub's. A new project line starts its own counter at 1.
 ## 6. Open threads (update as they resolve)
 
 - GambitAura (§1b): live at www.gambitaura.com; its open decisions are tracked in its own
-  repo's CLAUDE.md. Whether the portfolio links to it is the owner's call (recommended on
-  2026-12-25 as a link-out; see the next item).
+  repo's CLAUDE.md. Recommended on 2026-12-25 as a link-out; the owner left it off the homepage
+  that day (site#13).
 
 - Other owner projects (read-only scan of the repos pushed since 2026-10, done 2026-12-25 at the
-  owner's request: "扫描他们 并决定哪些可以写进我的主页/resume"). Recommendations, waiting on
-  the owner's choice and on the homepage structure redesign (demo options A to D sent
-  2026-12-04; new items go in with it, site#13 or later):
+  owner's request: "扫描他们 并决定哪些可以写进我的主页/resume"). Recommendations, and what
+  the owner chose (2026-12-25, with homepage structure A; all three are on the homepage since site#13):
   homepage and resume: the free handouts (SteJ20996/College-Math-Handouts, live on Quidence,
-  §1) and GambitAura (§1b);
-  a short games item on the homepage plus a resume entry: SteJoy / 長風, the owner's game
+  §1; chosen) and GambitAura (§1b; not chosen);
+  a short games item on the homepage plus a resume entry: SteJoy / 長風 (chosen), the owner's game
   studio at stejoy.com (the 寫意 Xieyi series: 墨畫蒼生 InkWild, coming to Steam, and 力透紙背
   Through the Page, both with free web demos; the site has five languages; repos
   SteJ20996/SteJoy, Qidofun_Xieyi_MoHuaCangSheng, Qidofun_Xieyi_LiTouZhiBei);
   resume only: RoadTrip Butler (roadtripbutler.com, a free road-trip planner;
-  SteJ20996/RoadTripButler);
+  SteJ20996/RoadTripButler); the owner put it on the homepage as well ("roadtripbutler 我觉得可以考虑上主页");
   not yet: 觀星者之屋 The Stargazer's House (SteJ20996/Escape_Room, no public address), 燈下無明
   (Xieyi game 4, v0.1, not public), and the Wealth Builder & Insurances company site and client
   portal (SteJ20996/Wealth-Builder-Insurances-WBI, WBI-WebDevelop/WBI_Login): client work for a
@@ -562,7 +493,7 @@ GitHub's. A new project line starts its own counter at 1.
   test copy), AMS562_ScientificProgrammingInCpp (2022 coursework). The session's draft copy
   follows §5; its resume drafts name the owner's role and list AI-assisted development, since
   the repos were built with AI coding help. As with Quidence and Qidolab, none of these is ever
-  copied into this repo; the portfolio would only link out.
+  copied into this repo; the portfolio only links out.
 
 - Field-period rules from the 99-guideline doc (recorded now, execute at IRB package
   stage): recruitment page as a standalone /study.html with experience-near language
@@ -592,15 +523,16 @@ GitHub's. A new project line starts its own counter at 1.
   agreement on a 20-record pilot) differs from protocol §3.5 (Cohen's κ ≥ .70 on a 10%
   subsample), which §5.1 lists as a substantive amendment needing an OSF update.
 - Quidence and Qidolab hosting: the owner reported both live on 2026-10-12. The portfolio
-  links to both (the homepage's "What I'm building" piece and vision block, `platform.html`,
-  README). Sessions before 2026-12-25 could not open either address (environment network
+  links to both (the homepage's section 01, `platform.html`, README). Sessions before 2026-12-25 could
+  not open either address (environment network
   policy), so the cards' wording came from each repo's main branch; on 2026-12-25 both opened,
   and site#12 checked the Quidence copy against the live homepage. If a live site drifts from
   its repo, the card follows the live site.
   This repo never hosts or copies Quidence or Qidolab content (owner, 2026-10-08; §1a).
 - stephenjia.com: domain bought on Cloudflare (2026-10-08); zone active (DNS setup
   "Full"). site#1 (PR #21, opened 2026-10-09) adds the `CNAME` file and switches
-  README/CLAUDE.md to the new address. Order that avoids downtime: Cloudflare records first (see the Repo line), then
+  README/CLAUDE.md to the new address. Order that avoids downtime: Cloudflare records first (see the
+  Repo line), then
   merge site#1, then GitHub Settings → Pages: wait for "DNS check successful", tick
   "Enforce HTTPS" (certificate can take up to a day). Optional afterwards: verify the
   domain under the account's Pages settings (prevents takeover); Cloudflare Email Routing
@@ -611,9 +543,9 @@ GitHub's. A new project line starts its own counter at 1.
   which wiped the contact strip's reserved left padding and put the first footer link under
   the zoom buttons at 1280×720 and 1366×768. All four now use `.tile:not(.foot)` and give
   `.foot` 7rem there; any new page in this chassis must do the same.
-- Homepage photo ground (site#2, site#3): the paper pages (`acb.html`, `mdc.html`, `review.html`,
-  `platform.html`) stay plain graphite-indigo on purpose; the owner asked for the homepage.
-  If it is ever extended, reuse the recipe and the contrast floor recorded in §5.
+- Homepage photo ground (site#2 on; six scenes since site#11): the paper pages (`acb.html`,
+  `mdc.html`, `review.html`, `platform.html`) stay plain graphite-indigo on purpose; the owner asked
+  for the homepage. If it is ever extended, reuse the glass recipe and the contrast floor in §5.
 - Delta is retired on the site (2026-10-08, delta#19); its design record stays at commit
   07937b2 (§2). The project's own name remains SteJ Delta Project (STEJDP) in the
   aliases so the owner's references keep routing here.
